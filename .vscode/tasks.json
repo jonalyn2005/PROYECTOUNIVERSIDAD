@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run EduVision Demo",
+			"type": "shell",
+			"command": ".\\.venv\\bin\\python.exe",
+			"args": [
+				".\\backend\\app\\main.py"
+			],
+			"isBackground": true,
+			"group": "build"
+		}
+	]
+}

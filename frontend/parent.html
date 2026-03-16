@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduVision 360 | Panel Padres</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="app-shell min-h-screen text-slate-800">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="relative z-10 mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <header class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.35em] text-sky-700">Panel de padres de familia</p>
+                    <h1 id="parentName" class="mt-2 text-3xl font-extrabold text-slate-950">Padre de familia</h1>
+                    <p id="parentEmail" class="mt-1 text-sm text-slate-600">correo@ejemplo.com</p>
+                </div>
+                <button id="logoutBtn" class="rounded-2xl border border-slate-200 px-4 py-2 font-semibold text-slate-700">Cerrar sesion</button>
+            </div>
+        </header>
+
+        <section class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+            <h2 class="text-2xl font-bold text-slate-950">Seguimiento academico de estudiantes</h2>
+            <div id="childrenGrid" class="mt-5 grid gap-4 md:grid-cols-2"></div>
+        </section>
+
+        <section class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+            <h2 class="text-2xl font-bold text-slate-950">Mensajes y alertas</h2>
+            <a id="parentExportBtn" href="#" class="mt-3 inline-flex rounded-2xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">Exportar reporte de hijos (CSV)</a>
+            <div id="parentNotifList" class="mt-5 space-y-3"></div>
+        </section>
+    </main>
+
+    <script src="/assets/js/parent.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduVision 360 | Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="app-shell min-h-screen text-slate-800">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="relative z-10 mx-auto grid min-h-screen max-w-6xl gap-6 px-4 py-8 lg:grid-cols-2">
+        <section class="hero-panel rounded-[2rem] p-8 text-white shadow-soft">
+            <p class="text-xs uppercase tracking-[0.35em] text-white/75">Acceso seguro</p>
+            <h1 class="mt-4 text-4xl font-extrabold leading-tight">Bienvenido a EduVision 360</h1>
+            <p class="mt-4 text-white/85">Inicia sesion para acceder al panel personalizado de administrador, alumno o padre de familia.</p>
+            <div class="mt-6 space-y-3 text-sm text-white/85">
+                <p>Autenticacion de credenciales y reconocimiento de rol</p>
+                <p>Redireccion automatica al panel correspondiente</p>
+                <p>FaceID opcional con camara y verificacion facial</p>
+                <p>Recuperacion de contrasena integrada</p>
+            </div>
+            <a href="/" class="mt-6 inline-flex rounded-2xl border border-white/40 px-4 py-2 font-semibold text-white">Volver a la pagina principal</a>
+        </section>
+
+        <section class="rounded-[2rem] border border-white/70 bg-white/90 p-8 shadow-soft backdrop-blur-xl">
+            <h2 class="text-3xl font-extrabold text-slate-950">Login del sistema</h2>
+            <form id="loginForm" class="mt-6 space-y-4">
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700" for="username">Usuario o correo</label>
+                    <input id="username" class="input-base" placeholder="coordinador.academico" required />
+                </div>
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700" for="password">Contrasena</label>
+                    <input id="password" type="password" class="input-base" placeholder="********" required />
+                </div>
+                <button type="submit" class="button-primary w-full">Ingresar</button>
+                <button type="button" id="recoveryBtn" class="w-full rounded-2xl border border-slate-200 px-4 py-3 font-semibold text-slate-700">Recuperar contrasena</button>
+                <p id="loginMessage" class="text-sm text-slate-500"></p>
+            </form>
+
+            <div class="mt-6 rounded-3xl bg-slate-950 p-5 text-white">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-semibold">FaceID opcional</p>
+                    <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">WebRTC</span>
+                </div>
+                <video id="faceVideo" autoplay playsinline muted class="mt-4 h-52 w-full rounded-2xl border border-white/10 object-cover"></video>
+                <canvas id="faceCanvas" class="hidden"></canvas>
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                    <button id="startCameraBtn" class="button-secondary">Activar camara</button>
+                    <button id="faceLoginBtn" class="button-accent">Login con FaceID</button>
+                </div>
+                <button id="faceRegisterBtn" class="mt-3 w-full rounded-2xl border border-white/20 px-4 py-3 font-semibold text-white">Registrar FaceID</button>
+                <p id="faceMessage" class="mt-3 text-sm text-white/80">Inicia camara para reconocimiento facial.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/assets/js/login.js"></script>
+</body>
+</html>
