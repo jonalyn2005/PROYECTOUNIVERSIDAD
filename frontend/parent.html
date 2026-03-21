@@ -26,15 +26,36 @@
             </div>
         </header>
 
-        <section class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+        <section class="rounded-3xl border border-white/70 bg-white/85 p-3 shadow-soft backdrop-blur-xl">
+            <div class="grid gap-2 sm:grid-cols-3">
+                <button class="spa-tab active rounded-2xl px-4 py-2 text-sm font-semibold text-slate-700" data-section="seguimiento">Seguimiento</button>
+                <button class="spa-tab rounded-2xl px-4 py-2 text-sm font-semibold text-slate-700" data-section="alertas">Alertas</button>
+                <button class="spa-tab rounded-2xl px-4 py-2 text-sm font-semibold text-slate-700" data-section="chat">Chat</button>
+            </div>
+        </section>
+
+        <section class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl" data-spa-section="seguimiento">
             <h2 class="text-2xl font-bold text-slate-950">Seguimiento academico de estudiantes</h2>
             <div id="childrenGrid" class="mt-5 grid gap-4 md:grid-cols-2"></div>
         </section>
 
-        <section class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+        <section class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl" data-spa-section="alertas">
             <h2 class="text-2xl font-bold text-slate-950">Mensajes y alertas</h2>
             <a id="parentExportBtn" href="#" class="mt-3 inline-flex rounded-2xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">Exportar reporte de hijos (CSV)</a>
             <div id="parentNotifList" class="mt-5 space-y-3"></div>
+        </section>
+
+        <section class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl" data-spa-section="chat">
+            <h2 class="text-2xl font-bold text-slate-950">Chat interno con docentes</h2>
+            <div class="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
+                <select id="chatPeer" class="input-base"></select>
+                <button id="refreshChatBtn" class="rounded-2xl border border-slate-200 px-4 py-2 font-semibold text-slate-700">Actualizar</button>
+            </div>
+            <div id="chatMessages" class="mt-4 h-64 space-y-2 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50 p-3"></div>
+            <form id="chatForm" class="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
+                <input id="chatInput" class="input-base" placeholder="Escribe un mensaje" required />
+                <button class="button-primary" type="submit">Enviar</button>
+            </form>
         </section>
     </main>
 

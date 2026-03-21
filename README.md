@@ -6,11 +6,15 @@ Sistema web moderno para evaluar el rendimiento academico de estudiantes y el de
 
 - Landing page publica e informativa de la institucion.
 - Login independiente con autenticacion por credenciales.
+- Registro publico para alumno y padre de familia con vinculacion academica.
 - Redireccion automatica por rol (administrador, alumno, padre de familia).
+- Panel de docente con ranking, analitica y percepcion estudiantil.
 - Panel de administrador con gestion academica, indicadores y notificaciones.
+- Modulo de configuracion del sistema (institucion, parametros y periodos).
 - Panel del alumno con materias, calificaciones, promedio, historial y progreso.
 - Flujo FaceID con camara del navegador y endpoint listo para integracion real.
 - Panel de monitoreo para padres con seguimiento de hijos y alertas.
+- Chat interno entre alumnos, padres, docentes y administracion.
 - Analitica de rendimiento estudiantil y docente.
 - Notificaciones automaticas enviadas desde administracion.
 - Asistente virtual IA (endpoint y base de interfaz disponibles para ampliar).
@@ -34,7 +38,9 @@ Sistema web moderno para evaluar el rendimiento academico de estudiantes y el de
 
 - `/` pagina principal publica (landing)
 - `/login` login del sistema
+- `/registro` registro publico (alumno/padre)
 - `/admin` panel de administrador
+- `/docente` panel de docente
 - `/alumno` panel de estudiante
 - `/padre` panel de padre de familia
 
@@ -43,12 +49,26 @@ Sistema web moderno para evaluar el rendimiento academico de estudiantes y el de
 - `POST /api/auth/login` autenticacion y redireccion por rol
 - `POST /api/auth/face-login` autenticacion facial (opcional)
 - `POST /api/auth/face-register` registro/actualizacion de firma facial por usuario
+- `POST /api/auth/register` registro de alumno/padre y vinculacion academica
 - `POST /api/auth/password-recovery` recuperacion de contrasena
 - `GET /api/admin/overview` datos dinamicos del panel administrador
 - `GET /api/admin/catalogs` catalogos para formularios CRUD admin
+- `GET /api/teacher/overview?username=...` datos dinamicos del panel docente
 - `GET /api/student/overview?username=...` datos dinamicos del panel alumno
 - `GET /api/parent/overview?username=...` datos dinamicos del panel padres
+- `GET /api/chat/contacts?username=...` contactos habilitados para chat interno
+- `GET /api/chat/messages?username=...&peer=...` historial de chat entre usuarios
+- `POST /api/chat/send` envio de mensajes internos
+- `POST /api/teacher/feedback` evaluacion docente por estudiantes
 - `POST /api/admin/notifications/send` envio de avisos institucionales
+- `GET /api/admin/settings` obtener configuracion del sistema
+- `POST /api/admin/settings/update` actualizar parametros del sistema
+- `POST /api/admin/periods` crear periodo academico
+- `POST /api/admin/periods/activate` activar periodo academico
+- `POST /api/admin/notification-rules` configurar reglas de notificacion por rol/canal/evento
+- `POST /api/admin/notification-rules/delete` eliminar regla de notificacion
+- `POST /api/admin/notification-policy/update` actualizar politica horaria y eventos criticos
+- `POST /api/admin/subject-params` configurar parametros de evaluacion por materia
 - `POST /api/admin/users` crear usuarios
 - `POST /api/admin/subjects` crear materias
 - `POST /api/admin/evaluations` crear evaluaciones

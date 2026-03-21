@@ -12,8 +12,26 @@ const parentName = document.getElementById('parentName');
 const parentEmail = document.getElementById('parentEmail');
 const childrenGrid = document.getElementById('childrenGrid');
 const parentNotifList = document.getElementById('parentNotifList');
+const chatPeer = document.getElementById('chatPeer');
+const chatMessages = document.getElementById('chatMessages');
+const refreshChatBtn = document.getElementById('refreshChatBtn');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
 const logoutBtn = document.getElementById('logoutBtn');
 const parentExportBtn = document.getElementById('parentExportBtn');
+const spaTabs = document.querySelectorAll('.spa-tab[data-section]');
+const spaSections = document.querySelectorAll('[data-spa-section]');
+
+function setActiveSection(sectionName) {
+    spaSections.forEach((section) => {
+        section.classList.toggle('hidden', section.dataset.spaSection !== sectionName);
+    });
+    spaTabs.forEach((tab) => {
+        const active = tab.dataset.section === sectionName;
+        tab.classList.toggle('active', active);
+        tab.classList.toggle('bg-sky-100', active);
+    });
+}
 
 function createChildCard(child) {
     const alertsColor = child.alerts > 0 ? 'text-rose-700' : 'text-emerald-700';
@@ -47,6 +65,66 @@ function createNotification(item) {
     `;
 }
 
+function renderMessages(items) {
+    chatMessages.innerHTML = items
+        .map((item) => {
+            const me = item.from === 'me';
+            return `
+                <div class="${me ? 'text-right' : 'text-left'}">
+                    <p class="inline-block max-w-[90%] rounded-2xl px-3 py-2 text-sm ${me ? 'bg-sky-600 text-white' : 'bg-white text-slate-700 border border-slate-200'}">${item.message}</p>
+                </div>
+            `;
+        })
+        .join('');
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+async function fetchChatContacts() {
+    const username = encodeURIComponent(session.user.username || 'maria.herrera');
+    const response = await fetch(`/api/chat/contacts?username=${username}`);
+    const data = await response.json();
+    chatPeer.innerHTML = '<option value="">Selecciona docente</option>';
+    (data.contacts || []).forEach((item) => {
+        const option = document.createElement('option');
+        option.value = item.username;
+        option.textContent = `${item.full_name} (${item.role_name})`;
+        chatPeer.appendChild(option);
+    });
+}
+
+async function fetchMessages() {
+    const peer = chatPeer.value;
+    if (!peer) {
+        chatMessages.innerHTML = '<p class="text-sm text-slate-500">Selecciona un docente para iniciar chat.</p>';
+        return;
+    }
+    const username = encodeURIComponent(session.user.username || 'maria.herrera');
+    const peerParam = encodeURIComponent(peer);
+    const response = await fetch(`/api/chat/messages?username=${username}&peer=${peerParam}`);
+    const data = await response.json();
+    renderMessages(data.messages || []);
+}
+
+async function sendMessage(event) {
+    event.preventDefault();
+    const peer = chatPeer.value;
+    const message = chatInput.value.trim();
+    if (!peer || !message) {
+        return;
+    }
+
+    const response = await fetch('/api/chat/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from_username: session.user.username, to_username: peer, message }),
+    });
+
+    if (response.ok) {
+        chatInput.value = '';
+        await fetchMessages();
+    }
+}
+
 async function fetchParentOverview() {
     const username = encodeURIComponent(session.user.username || 'maria.herrera');
     const response = await fetch(`/api/parent/overview?username=${username}`);
@@ -64,10 +142,20 @@ logoutBtn.addEventListener('click', () => {
 });
 
 fetchParentOverview();
+fetchChatContacts();
 setInterval(fetchParentOverview, 30000);
+setInterval(fetchMessages, 12000);
 
 parentExportBtn.addEventListener('click', (event) => {
     event.preventDefault();
     const username = encodeURIComponent(session.user.username || 'maria.herrera');
     window.location.href = `/api/parent/reports/children.csv?username=${username}`;
 });
+
+chatPeer.addEventListener('change', fetchMessages);
+refreshChatBtn.addEventListener('click', fetchMessages);
+chatForm.addEventListener('submit', sendMessage);
+spaTabs.forEach((tab) => {
+    tab.addEventListener('click', () => setActiveSection(tab.dataset.section || 'seguimiento'));
+});
+setActiveSection('seguimiento');

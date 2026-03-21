@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduVision 360 | Registro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="app-shell min-h-screen text-slate-800">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="relative z-10 mx-auto grid min-h-screen max-w-6xl gap-6 px-4 py-8 lg:grid-cols-2">
+        <section class="hero-panel rounded-[2rem] p-8 text-white shadow-soft">
+            <p class="text-xs uppercase tracking-[0.35em] text-white/75">Registro seguro</p>
+            <h1 class="mt-4 text-4xl font-extrabold leading-tight">Crea tu cuenta en EduVision 360</h1>
+            <p class="mt-4 text-white/85">Registro habilitado para alumnos y padres de familia con opcion biometrica FaceID.</p>
+            <ul class="mt-6 space-y-3 text-sm text-white/85">
+                <li>Cuenta con rol asignado automaticamente</li>
+                <li>Vinculacion alumno-padre por identificacion</li>
+                <li>Registro facial opcional para inicio rapido</li>
+                <li>Ingreso al login una vez completado</li>
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="/login" class="rounded-2xl border border-white/40 px-4 py-2 font-semibold text-white">Ir al login</a>
+                <a href="/" class="rounded-2xl border border-white/40 px-4 py-2 font-semibold text-white">Volver al inicio</a>
+            </div>
+        </section>
+
+        <section class="rounded-[2rem] border border-white/70 bg-white/90 p-8 shadow-soft backdrop-blur-xl">
+            <h2 class="text-3xl font-extrabold text-slate-950">Registro de usuario</h2>
+            <p class="mt-2 text-sm text-slate-600">Completa los datos requeridos para crear la cuenta.</p>
+
+            <form id="registerForm" class="mt-6 space-y-4">
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700" for="registerRole">Tipo de cuenta</label>
+                    <select id="registerRole" class="input-base">
+                        <option value="estudiante">Alumno</option>
+                        <option value="padre de familia">Padre de familia</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700" for="fullName">Nombre completo</label>
+                    <input id="fullName" class="input-base" required />
+                </div>
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700" for="email">Correo electronico</label>
+                    <input id="email" type="email" class="input-base" required />
+                </div>
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700" for="password">Contrasena</label>
+                    <input id="password" type="password" class="input-base" required />
+                </div>
+
+                <div id="studentFields" class="space-y-4">
+                    <div>
+                        <label class="mb-2 block text-sm font-semibold text-slate-700" for="studentCode">Identificacion del alumno</label>
+                        <input id="studentCode" class="input-base" placeholder="EST-1009" />
+                    </div>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700" for="gradeLevel">Grado</label>
+                            <input id="gradeLevel" class="input-base" placeholder="10A" />
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700" for="groupName">Grupo</label>
+                            <input id="groupName" class="input-base" placeholder="A" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-semibold text-slate-700" for="guardianName">Nombre del padre/tutor</label>
+                        <input id="guardianName" class="input-base" placeholder="Maria Herrera" />
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-semibold text-slate-700" for="guardianEmail">Correo del padre/tutor</label>
+                        <input id="guardianEmail" type="email" class="input-base" placeholder="maria.herrera@correo.com" />
+                    </div>
+                </div>
+
+                <div id="parentFields" class="hidden space-y-4">
+                    <div>
+                        <label class="mb-2 block text-sm font-semibold text-slate-700" for="studentIdentifier">Identificacion o usuario del alumno</label>
+                        <input id="studentIdentifier" class="input-base" placeholder="EST-1001 o lucia.herrera" />
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-semibold text-slate-700" for="relation">Relacion con el alumno</label>
+                        <input id="relation" class="input-base" placeholder="padre, madre, acudiente" value="padre" />
+                    </div>
+                </div>
+
+                <button type="submit" class="button-primary w-full">Crear cuenta</button>
+                <p id="registerMessage" class="text-sm text-slate-500"></p>
+            </form>
+
+            <div class="mt-6 rounded-3xl bg-slate-950 p-5 text-white">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-semibold">Registro biometrico opcional</p>
+                    <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">FaceID</span>
+                </div>
+                <video id="faceVideo" autoplay playsinline muted class="mt-4 h-52 w-full rounded-2xl border border-white/10 object-cover"></video>
+                <canvas id="faceCanvas" class="hidden"></canvas>
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                    <button id="startCameraBtn" class="button-secondary">Activar camara</button>
+                    <button id="captureFaceBtn" class="button-accent">Capturar rostro</button>
+                </div>
+                <p id="faceMessage" class="mt-3 text-sm text-white/80">Puedes registrar sin rostro, pero se recomienda capturarlo para FaceID.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/assets/js/register.js"></script>
+</body>
+</html>

@@ -23,10 +23,11 @@
                 <p class="mt-2 text-sm text-white/85">Gestion academica y monitoreo institucional</p>
             </div>
             <nav class="mt-6 space-y-2 text-sm font-medium">
-                <a href="#dashboard" class="nav-item active">Dashboard</a>
-                <a href="#usuarios" class="nav-item">Usuarios</a>
-                <a href="#evaluaciones" class="nav-item">Evaluaciones</a>
-                <a href="#notificaciones" class="nav-item">Notificaciones</a>
+                <a href="#" class="nav-item active" data-section="dashboard">Dashboard</a>
+                <a href="#" class="nav-item" data-section="usuarios">Usuarios</a>
+                <a href="#" class="nav-item" data-section="evaluaciones">Evaluaciones</a>
+                <a href="#" class="nav-item" data-section="notificaciones">Notificaciones</a>
+                <a href="#" class="nav-item" data-section="configuracion">Configuracion</a>
             </nav>
             <button id="logoutBtn" class="mt-auto rounded-2xl border border-slate-200 px-4 py-3 font-semibold text-slate-700">Cerrar sesion</button>
         </aside>
@@ -43,11 +44,11 @@
             </header>
 
             <div class="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
-                <section id="dashboard">
+                <section id="dashboard" data-spa-section="dashboard">
                     <div id="metricGrid" class="grid gap-4 md:grid-cols-2 xl:grid-cols-4"></div>
                 </section>
 
-                <section class="grid gap-6 xl:grid-cols-2">
+                <section class="grid gap-6 xl:grid-cols-2" data-spa-section="dashboard">
                     <div class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
                         <h3 class="text-xl font-bold text-slate-950">Rendimiento por materia</h3>
                         <div class="mt-4 h-72"><canvas id="subjectChart"></canvas></div>
@@ -58,7 +59,7 @@
                     </div>
                 </section>
 
-                <section id="usuarios" class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+                <section id="usuarios" data-spa-section="usuarios" class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
                     <div class="flex items-center justify-between">
                         <h3 class="text-2xl font-bold text-slate-950">Gestion de usuarios</h3>
                         <div class="grid grid-cols-2 gap-3 text-sm">
@@ -105,7 +106,7 @@
                     <p id="userFormStatus" class="mt-2 text-sm text-slate-600"></p>
                 </section>
 
-                <section id="evaluaciones" class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+                <section id="evaluaciones" data-spa-section="evaluaciones" class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
                     <h3 class="text-2xl font-bold text-slate-950">Evaluaciones recientes</h3>
                     <div class="mt-4 grid gap-3 md:grid-cols-3">
                         <input id="evalSearchInput" class="input-base" placeholder="Filtrar por titulo, materia o docente" />
@@ -184,7 +185,7 @@
                     </form>
                 </section>
 
-                <section id="notificaciones" class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+                <section id="notificaciones" data-spa-section="notificaciones" class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
                     <h3 class="text-2xl font-bold text-slate-950">Notificaciones automaticas</h3>
                     <div class="mt-3 flex flex-wrap gap-3">
                         <a href="/api/admin/reports/students.csv" class="rounded-2xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">Exportar reporte estudiantes (CSV)</a>
@@ -203,6 +204,117 @@
                     </form>
                     <p id="sendMessageStatus" class="mt-3 text-sm text-slate-600"></p>
                     <div id="notificationList" class="mt-6 space-y-3"></div>
+                </section>
+
+                <section id="configuracion" data-spa-section="configuracion" class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+                    <h3 class="text-2xl font-bold text-slate-950">Configuracion del sistema</h3>
+
+                    <form id="systemSettingsForm" class="mt-4 grid gap-3 md:grid-cols-2">
+                        <input id="institutionName" class="input-base" placeholder="Nombre de la institucion" />
+                        <input id="institutionEmail" class="input-base" placeholder="Correo institucional" />
+                        <input id="institutionPhone" class="input-base" placeholder="Telefono institucional" />
+                        <input id="evaluationScale" class="input-base" placeholder="Escala de evaluacion (ej. 0-10)" />
+                        <input id="passingScore" class="input-base" placeholder="Nota minima aprobatoria" />
+                        <select id="notificationsEnabled" class="input-base">
+                            <option value="true">Notificaciones activadas</option>
+                            <option value="false">Notificaciones desactivadas</option>
+                        </select>
+                        <input id="faceThreshold" class="input-base md:col-span-2" placeholder="Umbral FaceID (ej. 0.62)" />
+                        <button class="button-primary md:col-span-2" type="submit">Guardar configuracion</button>
+                    </form>
+                    <p id="systemSettingsStatus" class="mt-2 text-sm text-slate-600"></p>
+
+                    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Periodos academicos</h4>
+                            <form id="periodForm" class="mt-3 grid gap-3">
+                                <input id="periodName" class="input-base" placeholder="Nombre del periodo" required />
+                                <div class="grid gap-3 md:grid-cols-2">
+                                    <input id="periodStart" type="date" class="input-base" />
+                                    <input id="periodEnd" type="date" class="input-base" />
+                                </div>
+                                <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+                                    <input id="periodIsActive" type="checkbox" class="h-4 w-4" />
+                                    Marcar como periodo activo
+                                </label>
+                                <button class="button-primary" type="submit">Crear periodo</button>
+                            </form>
+                            <p id="periodFormStatus" class="mt-2 text-sm text-slate-600"></p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Periodo vigente</h4>
+                            <div id="periodList" class="mt-3 space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Politica horaria de notificaciones</h4>
+                            <form id="notificationPolicyForm" class="mt-3 grid gap-3">
+                                <div class="grid gap-3 md:grid-cols-2">
+                                    <input id="quietHoursStart" type="time" class="input-base" value="22:00" />
+                                    <input id="quietHoursEnd" type="time" class="input-base" value="06:00" />
+                                </div>
+                                <input id="criticalEvents" class="input-base" placeholder="Eventos criticos separados por coma" value="alerta_bajo_rendimiento,aviso_critico" />
+                                <button class="button-primary" type="submit">Guardar politica</button>
+                            </form>
+                            <p id="notificationPolicyStatus" class="mt-2 text-sm text-slate-600"></p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Reglas de notificacion por rol</h4>
+                            <form id="notificationRuleForm" class="mt-3 grid gap-3">
+                                <input id="ruleId" type="hidden" />
+                                <select id="ruleRole" class="input-base" required></select>
+                                <select id="ruleChannel" class="input-base" required>
+                                    <option value="dashboard">Dashboard</option>
+                                    <option value="email">Email</option>
+                                    <option value="system">Sistema</option>
+                                </select>
+                                <select id="ruleEvent" class="input-base" required>
+                                    <option value="nueva_calificacion">Nueva calificacion</option>
+                                    <option value="alerta_bajo_rendimiento">Alerta bajo rendimiento</option>
+                                    <option value="aviso_institucional">Aviso institucional</option>
+                                    <option value="nuevo_mensaje">Nuevo mensaje interno</option>
+                                </select>
+                                <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+                                    <input id="ruleEnabled" type="checkbox" class="h-4 w-4" checked />
+                                    Regla habilitada
+                                </label>
+                                <div class="grid gap-3 md:grid-cols-2">
+                                    <button class="button-primary" type="submit">Guardar regla</button>
+                                    <button id="clearRuleBtn" type="button" class="rounded-2xl border border-slate-200 px-4 py-3 font-semibold text-slate-700">Limpiar seleccion</button>
+                                </div>
+                            </form>
+                            <p id="notificationRuleStatus" class="mt-2 text-sm text-slate-600"></p>
+                            <div id="notificationRuleList" class="mt-3 space-y-2"></div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Parametros de evaluacion por materia</h4>
+                            <form id="subjectParamForm" class="mt-3 grid gap-3">
+                                <select id="paramSubject" class="input-base" required></select>
+                                <div class="grid gap-3 md:grid-cols-2">
+                                    <input id="paramPassing" type="number" step="0.1" min="0" max="10" class="input-base" placeholder="Nota aprobatoria" value="7.0" />
+                                    <input id="paramWarning" type="number" step="0.1" min="0" max="10" class="input-base" placeholder="Umbral alerta" value="6.0" />
+                                </div>
+                                <div class="grid gap-3 md:grid-cols-3">
+                                    <input id="paramWeightExam" type="number" step="0.05" min="0" max="1" class="input-base" placeholder="Peso examen" value="0.5" />
+                                    <input id="paramWeightTasks" type="number" step="0.05" min="0" max="1" class="input-base" placeholder="Peso tareas" value="0.3" />
+                                    <input id="paramWeightProject" type="number" step="0.05" min="0" max="1" class="input-base" placeholder="Peso proyecto" value="0.2" />
+                                </div>
+                                <button class="button-primary" type="submit">Guardar parametros</button>
+                            </form>
+                            <p id="subjectParamStatus" class="mt-2 text-sm text-slate-600"></p>
+                            <div id="subjectParamList" class="mt-3 space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h4 class="text-lg font-bold text-slate-900">Auditoria de configuracion</h4>
+                        <div id="auditLogList" class="mt-3 space-y-2"></div>
+                    </div>
                 </section>
             </div>
         </main>

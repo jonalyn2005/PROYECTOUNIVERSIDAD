@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduVision 360 | Panel Docente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="app-shell min-h-screen text-slate-800">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="relative z-10 mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <header class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.35em] text-sky-700">Panel docente</p>
+                    <h1 id="teacherName" class="mt-2 text-3xl font-extrabold text-slate-950">Docente</h1>
+                    <p id="teacherSpecialty" class="mt-1 text-sm text-slate-600">Especialidad</p>
+                </div>
+                <button id="logoutBtn" class="rounded-2xl border border-slate-200 px-4 py-2 font-semibold text-slate-700">Cerrar sesion</button>
+            </div>
+        </header>
+
+        <section class="rounded-3xl border border-white/70 bg-white/85 p-3 shadow-soft backdrop-blur-xl">
+            <div class="grid gap-2 sm:grid-cols-4">
+                <button class="spa-tab active rounded-2xl px-4 py-2 text-sm font-semibold text-slate-700" data-section="resumen">Resumen</button>
+                <button class="spa-tab rounded-2xl px-4 py-2 text-sm font-semibold text-slate-700" data-section="ranking">Ranking</button>
+                <button class="spa-tab rounded-2xl px-4 py-2 text-sm font-semibold text-slate-700" data-section="notificaciones">Notificaciones</button>
+                <button class="spa-tab rounded-2xl px-4 py-2 text-sm font-semibold text-slate-700" data-section="chat">Chat</button>
+            </div>
+        </section>
+
+        <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-spa-section="resumen">
+            <article class="metric-card rounded-3xl p-5 shadow-soft"><p class="text-xs uppercase tracking-[0.3em] text-slate-400">Promedio de grupos</p><p id="teacherAvg" class="mt-3 text-3xl font-extrabold text-slate-950">0</p></article>
+            <article class="metric-card rounded-3xl p-5 shadow-soft"><p class="text-xs uppercase tracking-[0.3em] text-slate-400">Evaluaciones activas</p><p id="teacherEvalCount" class="mt-3 text-3xl font-extrabold text-slate-950">0</p></article>
+            <article class="metric-card rounded-3xl p-5 shadow-soft"><p class="text-xs uppercase tracking-[0.3em] text-slate-400">Score docente</p><p id="teacherFeedbackScore" class="mt-3 text-3xl font-extrabold text-slate-950">0</p></article>
+            <article class="metric-card rounded-3xl p-5 shadow-soft"><p class="text-xs uppercase tracking-[0.3em] text-slate-400">Posicion ranking</p><p id="teacherRank" class="mt-3 text-3xl font-extrabold text-slate-950">N/D</p></article>
+        </section>
+
+        <section class="grid gap-6 xl:grid-cols-2" data-spa-section="ranking">
+            <div class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+                <h2 class="text-2xl font-bold text-slate-950">Ranking docente institucional</h2>
+                <div class="mt-4 overflow-hidden rounded-3xl border border-slate-200">
+                    <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+                        <thead class="bg-slate-50 text-slate-500">
+                            <tr>
+                                <th class="px-4 py-3">Posicion</th>
+                                <th class="px-4 py-3">Docente</th>
+                                <th class="px-4 py-3">Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherLeaderboardBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl">
+                <h2 class="text-2xl font-bold text-slate-950">Percepcion de estudiantes</h2>
+                <div id="feedbackDimensions" class="mt-4 grid grid-cols-2 gap-3 text-sm"></div>
+            </div>
+        </section>
+
+        <section class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl" data-spa-section="notificaciones">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-950">Notificaciones</h2>
+                <div id="teacherNotifList" class="mt-4 space-y-3"></div>
+            </div>
+
+        </section>
+
+        <section class="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-soft backdrop-blur-xl" data-spa-section="chat">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-950">Chat interno</h2>
+                <div class="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
+                    <select id="chatPeer" class="input-base"></select>
+                    <button id="refreshChatBtn" class="rounded-2xl border border-slate-200 px-4 py-2 font-semibold text-slate-700">Actualizar</button>
+                </div>
+                <div id="chatMessages" class="mt-4 h-64 space-y-2 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50 p-3"></div>
+                <form id="chatForm" class="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
+                    <input id="chatInput" class="input-base" placeholder="Escribe un mensaje" required />
+                    <button class="button-primary" type="submit">Enviar</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="/assets/js/teacher.js"></script>
+</body>
+</html>

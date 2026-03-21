@@ -3,6 +3,14 @@ USE edu_analytics;
 -- Limpieza controlada para recargar datos demo
 SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE reconocimiento_facial;
+TRUNCATE TABLE chat_messages;
+TRUNCATE TABLE teacher_feedback;
+TRUNCATE TABLE parent_student_links;
+TRUNCATE TABLE settings_audit_log;
+TRUNCATE TABLE subject_evaluation_params;
+TRUNCATE TABLE notification_rules;
+TRUNCATE TABLE academic_periods;
+TRUNCATE TABLE system_settings;
 TRUNCATE TABLE notificaciones;
 TRUNCATE TABLE asistencias;
 TRUNCATE TABLE calificaciones;
@@ -92,3 +100,53 @@ INSERT INTO reconocimiento_facial (user_id, encoding_hash, provider)
 VALUES
     ((SELECT id FROM usuarios WHERE username = 'coordinador.academico'), SHA2('face-embedding-coordinador-demo', 256), 'FaceNet'),
     ((SELECT id FROM usuarios WHERE username = 'sofia.mendoza'), SHA2('face-embedding-sofia-demo', 256), 'FaceNet');
+
+INSERT INTO parent_student_links (parent_user_id, student_id, relationship)
+VALUES
+    ((SELECT id FROM usuarios WHERE username = 'maria.herrera'), (SELECT id FROM estudiantes WHERE student_code = 'EST-1001'), 'madre'),
+    ((SELECT id FROM usuarios WHERE username = 'jose.soto'), (SELECT id FROM estudiantes WHERE student_code = 'EST-1003'), 'padre');
+
+INSERT INTO teacher_feedback (student_id, teacher_id, teaching_quality, clarity, support_level, organization_level, motivation_level, overall_score, comment)
+VALUES
+    ((SELECT id FROM estudiantes WHERE student_code = 'EST-1001'), (SELECT id FROM docentes WHERE employee_code = 'DOC-2001'), 9, 9, 8, 9, 9, 8.80, 'Explica con mucha claridad y motiva al grupo.'),
+    ((SELECT id FROM estudiantes WHERE student_code = 'EST-1002'), (SELECT id FROM docentes WHERE employee_code = 'DOC-2002'), 8, 8, 8, 7, 8, 7.80, 'Buen manejo del curso, puede mejorar dinamica de clase.'),
+    ((SELECT id FROM estudiantes WHERE student_code = 'EST-1003'), (SELECT id FROM docentes WHERE employee_code = 'DOC-2003'), 9, 8, 9, 8, 9, 8.60, 'Atiende dudas y promueve aprendizaje activo.');
+
+INSERT INTO chat_messages (from_user_id, to_user_id, message, is_read)
+VALUES
+    ((SELECT id FROM usuarios WHERE username = 'lucia.herrera'), (SELECT id FROM usuarios WHERE username = 'sofia.mendoza'), 'Profe, podria explicarme nuevamente el tema de ecuaciones?', 0),
+    ((SELECT id FROM usuarios WHERE username = 'sofia.mendoza'), (SELECT id FROM usuarios WHERE username = 'lucia.herrera'), 'Claro, revisemos manana al inicio de clase.', 0),
+    ((SELECT id FROM usuarios WHERE username = 'maria.herrera'), (SELECT id FROM usuarios WHERE username = 'carlos.mejia'), 'Buenas tardes, quisiera conocer el progreso de Lucia en Lengua.', 0);
+
+INSERT INTO system_settings (setting_key, setting_value)
+VALUES
+    ('institution_name', 'Escuela Innovacion Digital'),
+    ('institution_email', 'contacto@eduvision.local'),
+    ('institution_phone', '+57 300 000 0000'),
+    ('evaluation_scale', '0-10'),
+    ('passing_score', '7.0'),
+    ('notifications_enabled', 'true'),
+    ('face_threshold', '0.62'),
+    ('active_period', 'Periodo 1');
+
+INSERT INTO academic_periods (period_name, start_date, end_date, is_active)
+VALUES
+    ('Periodo 1', '2026-01-15', '2026-05-30', 1),
+    ('Periodo 2', '2026-06-15', '2026-10-30', 0);
+
+INSERT INTO notification_rules (role_id, channel, event_key, is_enabled)
+VALUES
+    ((SELECT id FROM roles WHERE name = 'estudiante'), 'dashboard', 'nueva_calificacion', 1),
+    ((SELECT id FROM roles WHERE name = 'padre de familia'), 'email', 'alerta_bajo_rendimiento', 1),
+    ((SELECT id FROM roles WHERE name = 'docente'), 'dashboard', 'nuevo_mensaje', 1);
+
+INSERT INTO subject_evaluation_params (subject_id, min_passing_score, warning_threshold, weight_exam, weight_tasks, weight_project)
+VALUES
+    ((SELECT id FROM materias WHERE code = 'MAT-01'), 7.00, 6.20, 0.55, 0.25, 0.20),
+    ((SELECT id FROM materias WHERE code = 'LEN-01'), 7.00, 6.00, 0.40, 0.35, 0.25),
+    ((SELECT id FROM materias WHERE code = 'CIE-01'), 7.00, 6.10, 0.50, 0.30, 0.20);
+
+INSERT INTO settings_audit_log (actor_username, action_key, target_key, details)
+VALUES
+    ('admin', 'settings.bootstrap', 'institution_name', 'Configuracion inicial cargada desde seed'),
+    ('admin', 'periods.bootstrap', 'Periodo 1', 'Periodo activo inicial configurado');
